@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-only
+[Unit]
+Description=Build and load clevo_dsm for the running kernel
+Documentation=https://github.com/xElfred/colorful-center-p16ta24-dkms
+After=local-fs.target systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=simple
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/usr/libexec/colorful-center-p16ta24/helper sync
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Give members of the "clevo" group access to /dev/clevo_dsm.
+#
+# The installer creates the group and adds the invoking user.  Group
+# membership is evaluated at login, so after the first install log out and
+# back in (or reboot) before starting the GUI.
+#
+# device could stay 0600 after boot.
+ACTION=="add|change", SUBSYSTEM=="misc", KERNEL=="clevo_dsm", GROUP="clevo", MODE="0660"
